@@ -1,0 +1,32 @@
+% Schematic. Horizontal distances are time, vertical distances are position.
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth, every node/.style={font=\sffamily\footnotesize,text=ink}]
+\begin{scope}[shift={(0,2.42)}]
+\node[anchor=west,font=\bfseries\sffamily\footnotesize] at (-.04,1.40) {(a) Prepare at launch};
+\node[anchor=west,font=\bfseries\sffamily\footnotesize] at (4.36,1.40) {(b) Prepare at arrival};
+\foreach \i in {0,1}{
+\begin{scope}[shift={({4.40*\i},0)}]
+\draw[grayline!55] (.40,-.55)--(.40,1.05) (3.49,-.55)--(3.49,1.05);
+\ifnum\i=0
+\fill[pale] (.40,.55) ellipse(.29 and .48);
+\else
+\fill[sand] (3.49,-.10) ellipse(.29 and .48);
+\fi
+\draw[sea,very thick] (.40,.80) .. controls (1.60,.88) and (2.17,.39) .. (3.49,.89);
+\draw[blue,very thick] (.40,.32) .. controls (1.45,.27) and (2.47,.66) .. (3.49,.12);
+\draw[fire,very thick] (.40,-.41) .. controls (1.95,.01) and (2.5,-.61) .. (3.49,-.32);
+\foreach \x/\y/\col in {.40/.80/sea,.4/.32/blue,.4/-.41/fire,3.49/.89/sea,3.49/.12/blue,3.49/-.32/fire}{
+  \fill[\col] (\x,\y) circle(.063);
+}
+\draw[grayline,->] (.56,-.76)--(3.32,-.76);
+\node at (.37,-.76){$0$};
+\node at (3.53,-.76){$T$};
+\end{scope}}
+\end{scope}
+\draw[grayline!45] (0,1.30)--(8.24,1.30);
+\node[anchor=west,font=\bfseries\sffamily\footnotesize] at (-.04,1.01) {(c) A common starting point};
+\foreach \y/\z/\col in {.53/.90/sea,.03/.24/blue,-.35/-.80/fire}{
+\draw[\col,very thick,->] (.40,.09).. controls (1.0,.24) and (2.28,\z) ..(3.49,\y);
+}
+\fill[ink] (.4,.09) circle(.075);
+\node[anchor=west,align=left] at (4.0,.12) {One position can carry several\\displacements. Their variance\\remains at zero filter width.};
+\end{tikzpicture}

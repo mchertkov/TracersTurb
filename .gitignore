@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.so
+*.aux
+*.log
+*.h5
+*.npy
+*.npz
+analysis/sample/
+analysis/*.csv
+analysis/*.json
+

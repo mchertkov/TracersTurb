@@ -1,0 +1,17 @@
+% Example from the schematics directory
+% pdflatex -jobname=pairs '\def\art{pairs}\input{draw.tex}'
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,bm}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{ink}{HTML}{18364B}
+\definecolor{sea}{HTML}{006E6B}
+\definecolor{blue}{HTML}{265F9A}
+\definecolor{fire}{HTML}{B3451C}
+\definecolor{pale}{HTML}{DAF1EE}
+\definecolor{sand}{HTML}{FBE3D2}
+\definecolor{grayline}{HTML}{546776}
+\providecommand{\art}{pairs}
+\begin{document}
+\input{\art.tex}
+\end{document}
