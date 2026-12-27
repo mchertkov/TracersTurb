@@ -1,0 +1,15 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "sources": [
+    {
+      "filename": "letter.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "supplement.tex",
+      "usage": "toplevel"
+    }
+  ]
+}

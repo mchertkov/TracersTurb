@@ -1,0 +1,616 @@
+\documentclass[aps,prl,reprint,onecolumn,amsmath,amssymb,nofootinbib]{revtex4-2}
+\input{common}
+\def\suppl{1}
+\hypersetup{pdftitle={Supplemental Material for What Does the Time Asymmetry of Turbulent Pair Dispersion Measure?}}
+\setcounter{secnumdepth}{2}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\gsec}[1]{\clearpage\section{#1}}
+\newcommand{\nrm}[1]{\|#1\|_2}
+\newcommand{\en}[1]{E_l(#1)}
+\newcommand{\proj}[1]{H_l*#1}
+\newcommand{\Qw}{\mathsf W}
+\newcommand{\tint}{\int_0^T}
+\newcommand{\vz}{\bm 0}
+\newcommand{\stbl}[2]{\par\smallskip\begingroup\centering\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{#1}\toprule #2\bottomrule\end{tabular}\par\endgroup\smallskip}
+\newcommand{\eve}{\Pcal_{\rm even}}
+\newcommand{\odd}{\Pcal_{\rm odd}}
+\begin{document}
+\title{Supplemental Material for\texorpdfstring{\\}{ }\lettitle}
+\byline
+\maketitle
+\raggedbottom
+\section{One interval, two selections}\label{sec:path}
+On $[0,T]$ select neighbors at departure ($\tau=0$) for the forward mean or at arrival ($\tau=T$) for the backward mean. Measure separation at the opposite end. Stationarity permits this convention without reversing the flow.
+
+\subsection{Sampling two records in the same flow}
+Let $\Qw$ denote the flow and all shared randomness. Record a tracer at $0=t_0<\cdots<t_N=T$ in a periodic box of volume $V$. A uniform launch gives the path law
+\[
+ \mu_N^{\Qw}(dx_{0:N})=\frac{d^dx_0}{V}
+   \prod_{i=1}^N p_i^{\Qw}(dx_i\mid x_0,\ldots,x_{i-1}) .
+\]
+Each transition can depend on the full record so far. Incompressibility keeps positions uniform modulo the box. Keep displacements unwrapped.
+
+Label a pair by its initial sites $\fvx,\fvx+\fvr$. At fixed $\fvr$ and observation times, $\av{\cdot}$ averages uniformly over $\fvx$ and then over flows $\Qw$. For random paths, include independent draws given the sites and $\Qw$. For a single tracer the same brackets average over its initial site and the flow, including any path randomness. The unnormalized pair measure $\Ical[\cdot]=\int_{\R^d}d^dr\,\av{\cdot}$ integrates over all initial separations at the same fixed times. Thus $\av{1}=1$ and $\Ical[1]=\infty$. Let $\Lambda$ be the lattice of periodic translations. For an integrable observable $F$ of the two records the integral becomes
+\[
+ \Ical_N[F]=V\,\E_{\Qw}\!\int\!\mu_N^{\Qw}(dX^1)\,\mu_N^{\Qw}(dX^2)
+                 \sum_{k\in\Lambda}F(X^1,X^2+k).
+\]
+Here $\E_{\Qw}$ averages over flows and $V$ converts the second probability to volume. At each frame $s$, $\fvr_s=\vX_s^2-\vX_s^1$ satisfies $\Ical_N[f(\fvr_s)]=\int_{\R^d}f(\fvr)\,d^dr$ even before averaging over flows.
+
+Set $G_l(\fvr)=(\pi l^2)^{-d/2}\exp(-|\fvr|^2/l^2)$. Then $dQ_+=G_l(\fvr_0)\,d\Ical$ and $dQ_-=G_l(\fvr_T)\,d\Ical$ preserve the flow law. At fixed $l,T$, the expectations $\E_\pm$ under $Q_\pm$ include the flow, the uniform first position, the Gaussian separation at departure ($+$) or arrival ($-$) and any remaining path randomness. Thus $\E_\pm[F]=\Ical[G_l(\fvr_\tau)F]$ and $\E_\pm[1]=1$.
+
+\subsection{Which end was selected?}
+The change in squared separation carries all the information about which end was selected, since
+\begin{equation}
+ \log(dQ_+/dQ_-)=(|\fvr_T|^2-|\fvr_0|^2)/l^2 .
+\end{equation}
+Set $K_\pm=\DK(Q_\pm\Vert Q_\mp)=\E_\pm[\log(dQ_\pm/dQ_\mp)]$, $R_+^2=\E_+[|\fvr_T|^2]$ and $R_-^2=\E_-[|\fvr_0|^2]$. Then
+\begin{equation}
+ L_\pm=l^2K_\pm=R_\pm^2-dl^2/2=\E_\pm[|\fvr_T-\fvr_0|^2],\qquad
+ R^2=R_-^2-R_+^2=L_- - L_+,\qquad \Phi=\frac{R^2}{4T^3}.
+ \label{eq:defs}
+\end{equation}
+At fixed $\fvr_\tau$ the tracers have equal mean displacements by homogeneity. Expanding the square at the opposite end and using $\E_\pm[|\fvr_\tau|^2]=dl^2/2$ proves Eq.~(\ref{eq:defs}) for finite second moments. Subtraction gives
+\begin{equation}
+ R^2(T,l)=\Ical\big[(G_l(\fvr_T)-G_l(\fvr_0))\,|\fvr_T-\fvr_0|^2\big].
+ \label{eq:directR}
+\end{equation}
+The quadratic log likelihood uses lifted separations. For wrapped records take the log ratio of periodized weights. More generally, for normalized positive separation densities $G_+$ and $G_-$ the log ratio is $\log[G_+(\fvr_0)/G_-(\fvr_T)]$. Its reduction to a difference of squared separations uses the same Gaussian at both ends.
+
+\gsec{Separating the two sources of unresolved energy}\label{sec:energy}
+Give each path the mark $\fvw=(\vX_T-\vX_0)/T$. The conditional mean $\fvc_s(x)=\E[\fvw\mid \vX_s=x,\Qw]$ averages paths at fixed site and flow. Set $\nrm f^2=\av{|f|^2}$. Let $H_l=G_{l/\sqrt2}$, so $H_l*H_l=G_l$, and define
+\begin{equation}
+ E_*=\tfrac12\av{|\fvw|^2},\qquad E(f)=\tfrac12\nrm f^2,\qquad E_l(f)=E(H_l*f).
+\end{equation}
+Sample the two sites independently about a common uniform center with density $H_l$ at the selected end $\tau$. In $\E_\pm[|\fvw^2-\fvw^1|^2]$ each square contributes $2E_*$. Conditional independence gives
+\begin{equation}
+ \E_\pm[\fvw^1\cdot\fvw^2]=
+ \int G_l(r)\av{\fvc_\tau(x)\cdot\fvc_\tau(x+r)}\,d^dr=2E_l(\fvc_\tau).
+\end{equation}
+The convolution identity holds for any even filter $H$ with $\int H=1$ if the pair density is $H*H\ge0$. For the Gaussian,
+\begin{align}
+ U_\tau(l):=\frac{L_\pm}{4T^2}
+ &=E_*-E_l(\fvc_\tau)=B_\tau+E(\fvc_\tau)-E_l(\fvc_\tau),\qquad
+ B_\tau=\tfrac12\av{|\fvw-\fvc_\tau(\vX_\tau)|^2}, \label{eq:us}\\
+ \Phi(T,l)&=\frac{U_T(l)-U_0(l)}T=\frac{E_l(\fvc_0)-E_l(\fvc_T)}T . \label{eq:transfer}
+\end{align}
+
+\subsection{An optimal prediction problem}
+Observe $Y=\vX_\tau+\bm\xi$ in a known flow, with independent error of density $H_l$ (component variance $l^2/4$). Wrap $Y$ in the box. The uniform prior gives the optimal estimator $(H_l*\fvc_\tau)(Y)$. Averaging also over the error gives
+\begin{equation}
+ U_\tau(l)=\frac12\min_{\widehat{\fvw}}\E|\fvw-\widehat{\fvw}(Y,\Qw)|^2 .
+\end{equation}
+Given $Y,\Qw$, draw two paths independently. Their sites have density $H_l$ about $Y$. For any square-integrable mark $\bm m$, half the mean squared difference gives the minimum mean squared error.
+
+\emph{Four tracers.} Let $v$ be the conditional variance of $\bm m$ (trace of covariance) given $Y,\Qw$. For four independent draws in this cloud put $D_{ij}=|\bm m^i-\bm m^j|^2/2$. Since $\E[D_{12}\mid Y,\Qw]=v$, we have $\E[D_{12}D_{34}\mid Y,\Qw]=v^2$. Hence $\Var(v)=\E[D_{12}D_{34}]-(\E D_{12})^2$ for finite $\E v^2$. The pairs must share the center and flow.
+
+\subsection{Filter dependence}
+In Fourier space $\widehat H_l(k)=e^{-l^2|k|^2/8}$. For $l>0$, write $\partial_{l^2}=(2l)^{-1}\partial_l$. Differentiation gives
+\begin{equation}
+ \partial_{l^2} L_\pm=\tfrac{T^2}{2}\nrm{\nabla(H_l*\fvc_\tau)}^2,\qquad
+ \partial_{l^2}^2 L_\pm=-\tfrac{T^2}{8}\nrm{\Delta(H_l*\fvc_\tau)}^2.
+ \label{eq:heat}
+\end{equation}
+Each $U_\tau$ is nondecreasing and concave in $l^2$. Their difference need not be. At zero use right derivatives when they exist. Strong $L^2$ convergence gives $U_\tau(0^+)=B_\tau$, so $4T^2B_\tau$ is the limiting mean squared separation at the opposite end. The zero-width preparations can be singular.
+
+\begin{figure}[ht]
+\centering
+\input{resolution}
+\caption{Unresolved energy at $\tau=0$ or $T$ (schematic). The loss due to averaging different local means (orange) vanishes as $l\downarrow0$. Scatter among paths through a single point (teal) can survive.}
+\label{fig:resolution}
+\end{figure}
+
+\gsec{Directional information, smooth maps and the order of limits}\label{sec:info}
+\subsection{What an observer can decide}
+Choose the departure ($L=+1$) or arrival ($L=-1$) selection with equal odds. How well can an observer infer $L$ from $J=|\fvr_T-\fvr_0|^2/T^2$ alone? Reversing a record preserves $J$. Unlike the signed change in squared distance, $J$ does not require knowing which frame came first. In this subsection $\E$ averages over the choice of $L$ and the corresponding pair law. Set $Z=\E[L\mid J]$ and $\sigma_J^2=\Var(J)$. Then
+\begin{equation}
+ \E Z=0,\qquad \E[Z(J-\E J)]=\E[LJ]=-2T\Phi,\qquad
+ \E Z^2\ge 4T^2\Phi^2/\sigma_J^2 .
+\end{equation}
+For $0<\sigma_J^2<\infty$ and the binary entropy $h(p)=-p\ln p-(1-p)\ln(1-p)$, the mutual information in nats satisfies
+\begin{equation}
+ I(L\,;J)=\ln2-\E h((1+Z)/2)
+ \ \ge\ \ln2-h\!\left(\tfrac12+T|\Phi|/\sigma_J\right)
+ \ \ge\ \frac{2T^2\Phi^2}{\sigma_J^2}.
+\end{equation}
+Apply Jensen to the convex increasing function $\ln2-h((1+\sqrt x)/2)=\sum_{n\ge1}x^n/[2n(2n-1)]$ on $[0,1]$, then retain its first term~\cite{Nishiyama}. Constant $J$ implies $\Phi=0$. Equal means can hide unequal distributions. A reversible ensemble gives identical laws of $J$, even if $K_\pm>0$ for the observer who knows chronological order.
+
+\subsection{Which separations carry a moment?}
+Let $Y$ be the distance at the unselected end, after following the pair forward ($Q_+$) or backward ($Q_-$). Write $p_\pm(\rho)=Q_\pm(Y>\rho)$. Averaging $f(Y)-f(0)=\int_0^\infty f'(\rho)\mathbf 1_{\{Y>\rho\}}\,d\rho$ gives
+\[
+ \E_- f(Y)-\E_+ f(Y)=\int_0^\infty f'(\rho)[p_-(\rho)-p_+(\rho)]\,d\rho
+\]
+for absolutely continuous $f$ with $\int |f'|p_\pm\,d\rho<\infty$. Each finite moment of order $q>0$ thus weights the tails by $q\rho^{q-1}$. The energy interpretation uses $q=2$.
+
+Under either law $Q$, selecting $A=\{Y>\rho\}$ with probability $p>0$ gives likelihood ratio $\mathbf 1_A/p$ and relative entropy $-\ln p$. For a Markov state $X_j$ read from the selected end, set $h_j(x)=Q(A\mid X_j=x)$. The Doob transform~\cite{Doob} weights the initial law by $h_0/p$ and each transition by $h_{j+1}/h_j$ along the path where $h_j>0$. These weights telescope to $\mathbf 1_A/p$ when the final state records $Y$. The full history suffices. Separation alone need not be Markov.
+
+\subsection{Smooth deformations as a reference}
+For a smooth volume-preserving flow map $F$ with smooth inverse and no diffusion, put $C=(\nabla F)^{\mathsf T}\nabla F$. Taylor expansion of both maps followed by Gaussian averaging gives
+\begin{equation}
+ R^2(T,l)=\tfrac{l^2}{2}\av{\operatorname{tr}(C^{-1}-C)}+O(l^4).
+ \label{eq:map}
+\end{equation}
+Odd terms vanish. Bounded derivatives through third order with suitable ensemble moments suffice. Volume preservation identifies the spatial averages. In three dimensions $\det C=1$ gives $\operatorname{tr}(C^{-1}-C)=\det(\bm I-C)$. Two expanding principal stretches give a positive contribution, two contracting a negative one. In two dimensions the trace difference vanishes. Strong stretching can restrict the expansion to very small $l$.
+
+\subsection{What survives when the molecular noise is removed}
+Unique nondiffusive paths in a smooth flow give $B_0=B_T=0$. Randomness persisting as viscosity and diffusivity vanish is spontaneous stochasticity~\cite{FGV,ED}. Assume convergence of the joint laws of conditionally independent paths in a common flow, with uniformly integrable squared displacements. Single-path convergence alone is insufficient. Take this limit at fixed $l>0$ before sending $l$ to zero. At fixed noise the latter limit gives the molecular variances of Sec.~V.
+
+At fixed site and flow the mark varies only through the opposite endpoint. Its conditional variance is the sum of the coordinate variances of that endpoint divided by $T^2$. Thus $B_\tau>0$ detects different opposite endpoints on a set of positive measure. Branches can rejoin at a given duration. For continuous paths all rational durations from the same preparation suffice. Neither $K_\pm>0$ nor zero signed difference decides uniqueness.
+
+\gsec{Passive transfer on nonunique paths}\label{sec:markflux}
+\subsection{Transport without uniqueness}
+The mark is fixed once both endpoints are known. A field of displacement accumulated only up to $s$ would instead have the velocity as a source~\cite{Bos}. Keeping both endpoints is what makes the mark in this calculation passive.
+Suppose that conditional on $\Qw$ the paths are absolutely continuous and $\dot{\vX}_s=\fvu_s(\vX_s)$ almost everywhere, with a common incompressible velocity. Assume finite third moments under uniform launches and on each finite time interval. The continuity equation with a fixed mark follows directly by differentiating the expectation of $\fvw\,\varphi(s,\vX_s)$ at fixed flow, for a smooth test function $\varphi$. Uniform time marginals give
+\begin{equation}
+ \partial_s\fvc_s+\nabla\cdot(\fvu_s\fvc_s)=0
+\end{equation}
+componentwise in the weak sense. This proof avoids assuming conservation of the square of the conditional mean. For a field $f$ passively transported with a vector source $g$, write
+\begin{equation}
+ \Pi_l[\fvu,f]=\tfrac14\int d^dr\,\nabla G_l(r)\cdot
+             \av{\delta_r\fvu\,|\delta_r f|^2},\qquad
+ \frac{d}{ds}E_l(f_s)=-\Pi_l[\fvu_s,f_s]
+              +\av{(H_l*f_s)\cdot(H_l*g_s)} .
+ \label{eq:pass}
+\end{equation}
+Indeed $2E_l(f)=\int G_l(r)\av{f(x)\cdot f(x+r)}\,d^dr$. Differentiating and integrating by parts moves the two transport derivatives to $G_l$. In the resulting dot product replace $f(x)\cdot f(x+r)$ by $-|\delta_r f|^2/2$. Each omitted single-site square integrates to zero because the velocity is divergence free. For weak solutions one may first smooth the transport equation in space and use the time-integrated energy balance, with the same limiting integrals by H\"older. For marks fixed by the full interval, $f=\fvc$ and $g=0$ give $\Phi(T,l)=T^{-1}\int_0^T\Pi_l[\fvu_s,\fvc_s]\,ds$. The same nonlinear term with $f=\fvu$ is the mean energy transfer for the velocity filter $H_l$~\cite{Duchon,Eyink}. It excludes large-scale work and viscous losses. Only its spatial mean is used here.
+
+\subsection{Each intercept is an integrated flux}
+At fixed flow and $\vX_s=x$ define
+\begin{equation}
+ \fva_s(x)=\E[(\vX_s-\vX_0)/T\mid\vX_s=x,\Qw],\qquad
+ \fvb_s(x)=\E[(\vX_T-\vX_s)/T\mid\vX_s=x,\Qw].
+ \label{eq:ab}
+\end{equation}
+Then $\fvc_s=\fva_s+\fvb_s$, $\fva_0=\fvb_T=0$. The same weak calculation gives the sources $+\fvu_s/T$ for $\fva_s$ and $-\fvu_s/T$ for $\fvb_s$. Taking the scalar product of each partial displacement with the instantaneous velocity and integrating along the path yields
+\begin{equation}
+ T^{-1}\int_0^T\av{\fvu_s\cdot\fva_s}ds
+ =T^{-1}\int_0^T\av{\fvu_s\cdot\fvb_s}ds=E_*.
+\end{equation}
+These are the limits of the corresponding filtered work integrals in magnitude. Integrate Eq.~(\ref{eq:pass}) for the two fields and send $l$ to zero. This gives separate flux representations
+\begin{equation}
+ B_T=\lim_{l\downarrow0}\int_0^T\Pi_l[\fvu_s,\fva_s]\,ds,\qquad
+ B_0=-\lim_{l\downarrow0}\int_0^T\Pi_l[\fvu_s,\fvb_s]\,ds .
+ \label{eq:oneway}
+\end{equation}
+There is a direct regularity check. In the space, time and ensemble $L^3$ norm assume $\|\delta_r\fvu\|_3=O(|r|^\alpha)$ and $\|\delta_r\fva\|_3=O(|r|^\beta)$. Gaussian scaling bounds the first integral by $O(l^{\alpha+2\beta-1})$. Thus $\alpha+2\beta>1$ excludes $B_T>0$. The same test for $\fvb$ excludes $B_0>0$. Failure of either test is insufficient to prove branching. The reasoning uses actual path velocities and does not apply directly to a white-in-time velocity distribution.
+
+\gsec{Molecular diffusion and the squared width}\label{sec:diff}
+\subsection{Two opposite diffusion terms}
+For $\kappa>0$ take a smooth incompressible periodic flow with sufficient moment bounds for all derivatives used below. The trajectory satisfies $d\vX_s=\fvu_s(\vX_s)ds+\sqrt{2\kappa}\,d\bm W_s$ with molecular Brownian motions independent of each other and of the entire velocity environment. In elapsed backward time the drift is $-\fvu_s$ and the diffusivity is positive, by the volume adjoint and uniform density. Define $\fva,\fvb$ by Eq.~(\ref{eq:ab}). Given $x$ at time $s$ and the flow, the mean initial coordinate is $x-T\fva_s(x)$ and the mean final coordinate is $x+T\fvb_s(x)$. The equations on these lifted coordinates give, with $\mathrm D_s=\partial_s+\fvu_s\cdot\nabla$,
+\begin{equation}
+ \mathrm D_s\fva_s=\fvu_s/T+\kappa\Delta\fva_s,\qquad
+ \mathrm D_s\fvb_s=-\fvu_s/T-\kappa\Delta\fvb_s,\qquad
+ \mathrm D_s\fvc_s=\kappa\Delta(\fva_s-\fvb_s).
+ \label{eq:both}
+\end{equation}
+Only the displacement fields are periodic. The mark on each path is fixed. The field of conditional mean marks generally does not obey an ordinary forward diffusion equation.
+
+Apply Eq.~(\ref{eq:pass}) to $\fvc_s$. The two cross terms from the Laplacian cancel in the spatial mean. With $M_l(f)=\nrm{\nabla(H_l*f)}^2$,
+\begin{equation}
+ \Phi(T,l)=\frac1T\int_0^T
+ \{\Pi_l[\fvu_s,\fvc_s]+\kappa[M_l(\fva_s)-M_l(\fvb_s)]\}\,ds .
+ \label{eq:balance}
+\end{equation}
+Stationarity of the two-sided flow and path law enters here. The field $\fva_s$ is $s/T$ times the arrival mean mark over an interval of length $s$. Similarly $\fvb_s$ is $(T-s)/T$ times the launch mean over the remaining interval. Equation~(\ref{eq:heat}) identifies $M_l(\fva_s)=2\partial_{l^2}L_-(s,l)/T^2$ and $M_l(\fvb_s)=2\partial_{l^2}L_+(T-s,l)/T^2$ in the average. Consequently
+\begin{equation}
+ 4T^2\int_0^T\Pi_l[\fvu_s,\fvc_s]ds
+ = R^2(T,l)-8\kappa\partial_{l^2}\int_0^T R^2(t,l)dt .
+ \label{eq:heatcorr}
+\end{equation}
+For $l>0$ the explicit correction in $\Phi$ is at most $8\kappa\av{|\fvu|^2}/(3el^2)$. Indeed $\sup_k |k|^2e^{-l^2|k|^2/4}=4/(el^2)$, and Jensen bounds $\nrm{\fva_s}^2,\nrm{\fvb_s}^2$ by $(s/T)^2\av{|\fvu|^2}$ and $(1-s/T)^2\av{|\fvu|^2}$. This bound controls only the explicit diffusion term. Diffusion also changes which paths sample the velocity.
+
+\subsection{The boundary at zero width}
+The forward martingale $(\vX_s-\vX_0)/T+\fvb_s(\vX_s)$ has noise coefficient $\sqrt{2\kappa}(\bm I/T+\nabla\fvb_s)$. Its backward counterpart $(\vX_T-\vX_s)/T+\fva_s(\vX_s)$ has coefficient $\sqrt{2\kappa}(-\bm I/T+\nabla\fva_s)$ in backward elapsed time. The It\^o isometry and periodicity of displacements give
+\begin{equation}
+ B_0=\frac{d\kappa}{T}+\kappa\int_0^T\nrm{\nabla\fvb_s}^2ds,\qquad
+ B_T=\frac{d\kappa}{T}+\kappa\int_0^T\nrm{\nabla\fva_s}^2ds .
+ \label{eq:fdr}
+\end{equation}
+This is the affine-data fluctuation--dissipation relation~\cite{Sawford,Buaria,FDR} applied in the two directions. Combining it with Eq.~(\ref{eq:heat}) gives $\partial_T L_\pm(T,0)=4d\kappa+8\kappa\partial_{l^2} L_\pm(T,0)$. The signed difference has a homogeneous boundary condition. The $l\to0$ limit at positive diffusivity cannot be analyzed by dropping the term proportional to $\kappa$ in Eq.~(\ref{eq:heatcorr}).
+
+\gsec{A velocity measurement and the inversion at finite time}\label{sec:triangle}
+\subsection{Why only fluid velocities enter}
+Stationarity refers to the joint law of the flow and the path ensemble. At $\kappa=0$ we set $\Pcal_{0,l}=\Pcal_l$ and $\Acal_0=\Acal$ as in the Letter.
+Let $\fvv_s=\fvu_s(\vX_s^2)-\fvu_s(\vX_s^1)$. At time $u$ the weighted approach rate is $g_u=\nabla G_l(\fvr_u)\cdot\fvv_u$. The three-time velocity correlation is
+\begin{equation}
+ \Pcal_{\kappa,l}(s-u,t-u)=\tfrac14\Ical[g_u\,\fvv_s\cdot\fvv_t].
+\end{equation}
+For $\kappa=0$, $g_u=dG_l(\fvr_u)/du$ follows one pair. It measures the radial motion at $u$. Sensitivity to the initial separation would require comparing different pairs. For $\kappa>0$, $g_u$ contains only the fluid contribution to the change in $G_l$. The stochastic increments and the It\^o correction are treated separately in Sec.~V.
+
+To recover the advective term in Eq.~(\ref{eq:heatcorr}), write $f_s(x)=\E[\fvu_s(\vX_s)\mid\vX_u=x,\Qw]$ at fixed $u$. The conditional means of the future and past molecular increments in their respective elapsed directions vanish. The two conditional drifts give $\fvc_u(x)=T^{-1}\int_0^T f_t(x)\,dt$.
+
+Given the two sites at $u$, the conditional mean of $\fvv_s\cdot\fvv_t$ is $\delta f_s\cdot\delta f_t$ plus two single-site covariance traces. Each trace integrates to zero against $\nabla G_l\cdot\delta\fvu_u$ by integrating in the other position and using incompressibility. This uses independence of the two trajectories at fixed flow. Velocities on one path may remain correlated. Consequently
+\begin{equation}
+ \frac1T\int_0^T \Pi_l[\fvu_u,\fvc_u]\,du
+  =\frac1{T^3}\int_{[0,T]^3}\Pcal_{\kappa,l}(s-u,t-u)\,ds\,dt\,du.
+ \label{eq:cube}
+\end{equation}
+For $\kappa=0$ the calculation in the Letter also applies to absolutely continuous nonunique trajectories. Fubini follows by H\"older. With weight $|\nabla G_l|$ at $u$, integrating out the other particle leaves each single-time marginal uniform up to the factor $\|\nabla G_l\|_1$.
+
+\subsection{Sorting three times}
+How much of the velocity correlation can we extract from a dispersion curve? Fix the earliest and latest readings a time $h$ apart. The remaining reading can sit anywhere between them. Denote its fractional position by $q$. Putting $g$ first, last or in the middle gives the three terms of the span average
+\begin{equation}
+ \Acal_\kappa(h,l)=\frac13\int_0^1
+ \big[\Pcal_{\kappa,l}(qh,h)+\Pcal_{\kappa,l}(-h,-qh)
+               +\Pcal_{\kappa,l}(-qh,(1-q)h)\big]\,dq .
+ \label{eq:spanmean}
+\end{equation}
+In the second term $q$ measures the fractional distance from the last time. Exchanging the two velocities leaves their dot product unchanged. There are thus six orderings. For each, the first time ranges over $T-h$ and the middle time over $h$ [Fig.~\ref{fig:span}(a)]. Equation~(\ref{eq:heatcorr}) becomes
+\begin{equation}
+ R^2(T,l)-8\kappa\partial_{l^2}\int_0^T R^2(t,l)\,dt
+ =24\int_0^T h(T-h)\Acal_\kappa(h,l)\,dh .
+\end{equation}
+One derivative yields $(\partial_T-8\kappa\partial_{l^2})R^2=24\int_0^T h\Acal_\kappa(h,l)\,dh$. The characteristic ending at $(T,l)$ has width squared $l^2+8\kappa(T-t)$ at earlier time $t$. Use $R^2(0,l)=0$ and exchange the order of integration. Alternatively take a second time derivative. The direct and inverse formulas are
+\begin{align}
+ R^2(T,l)&=24\int_0^T h\,dh\int_0^{T-h}\Acal_\kappa\big(h,\sqrt{l^2+8\kappa r}\big)\,dr , \label{eq:triangle}\\
+ \Acal_\kappa(T,l)&=\frac{\partial_T(\partial_T-8\kappa\partial_{l^2})R^2(T,l)}{24T}.
+ \label{eq:inversion}
+\end{align}
+For $l>0$ the differential operator is $\partial_T-8\kappa\partial_{l^2}=\partial_T-(4\kappa/l)\partial_l$. The inverse holds weakly on positive lags and pointwise for continuous correlations. At $\kappa=0$ the first derivative removes the freedom to translate and the second selects one span. This cannot recover which of the three terms in Eq.~(\ref{eq:spanmean}) supplied the signal. At $\kappa=0$ and $R^2=o(T)$ as $T\to\infty$, a continuous positive initial $\Acal_0$ must take negative values. Convexity would give at least linear growth. With the additional condition $\int_0^\infty h|\Acal_0(h,l)|dh<\infty$, division of Eq.~(\ref{eq:triangle}) by $24T$ gives the sum rule $\int_0^\infty h\Acal_0(h,l)dh=0$.
+
+\gsec{The short-time limit and the Eulerian flux}\label{sec:vortex}
+\subsection{Where Kolmogorov's law enters}
+In isotropic three-dimensional turbulence let $\delta u_\parallel=\hat{\fvr}\cdot\delta_{\fvr}\fvu$ and $r=|\fvr|$. In the inertial range of a stationary forward cascade the four-fifths law and its mixed form~\cite{K41,Local45} read
+\[
+ \av{(\delta u_\parallel)^3}\simeq-\tfrac45\etd r,\qquad
+ \av{\delta u_\parallel|\delta_{\fvr}\fvu|^2}\simeq-\tfrac43\etd r .
+\]
+At $s=t=u$, inserting the mixed law into the flux integral gives $\Pi_l\simeq-(\etd/3)\int\fvr\cdot\nabla G_l\,d^3r=\etd$ when the filter samples the inertial range. This step uses scale separation. The identity $\Pcal_l(0,0)=\Pi_l$ holds at finite $l$ without isotropy. Neither Eulerian moment fixes $\Pcal_l(s-u,t-u)$ for distinct times.
+
+\subsection{From the three-time velocity measurement}
+At fixed $l>0$, continuity of the fluid velocity in $L^3$ along uniformly distributed paths gives $\Acal_\kappa(h,l)\to\Pi_l[\fvu,\fvu]$ as $h\downarrow0$. Equation~(\ref{eq:triangle}) recovers the filtered kinetic-energy flux as $T\downarrow0$. This assertion keeps $l$ fixed. For the joint small-width and small-time limit in this section assume smooth three-dimensional velocities at fixed $\kappa$, with uniformly bounded spatial derivatives through order three and time continuity in these norms. More generally, assume integrable domination of the products of derivatives and stochastic flow Jacobians in the expansions below. Write $M_{ij}=\partial_j u_i$, $\bm S=(M+M^{\mathsf T})/2$, $\fvo=\nabla\times\fvu$, $V_\omega=\av{\fvo\cdot\bm S\fvo}$.
+
+In the conditional representation of Sec.~VI, $f_s$ and its first gradients converge to the velocity at $u$ and its first gradients as $s\to u$. This follows by differentiating the smooth forward and reverse flows with additive noise. Thus with $h,l\to0$, the three increments can be expanded uniformly to first order at separations $|r|\sim l$. At coincidence in time the Gaussian moment is
+\begin{equation}
+ \int \partial_iG_l(r)r_jr_kr_n\,d^3r
+ =-\tfrac{l^2}{2}(\delta_{ij}\delta_{kn}+\delta_{ik}\delta_{jn}+\delta_{in}\delta_{jk}) .
+\end{equation}
+Incompressibility removes the first contraction. The other two give
+\begin{equation}
+ \Acal_\kappa(h,l)=l^2\beta+o(l^2),\qquad
+ \beta=-\tfrac14\av{M_{ij}M_{jm}M_{im}}=\tfrac14 V_\omega .
+\end{equation}
+For the last equality use $\operatorname{tr}(\bm SMM^{\mathsf T})=\operatorname{tr}\bm S^3-\fvo\cdot\bm S\fvo/4$ and the homogeneous Betchov identity $\av{\operatorname{tr}\bm S^3}=-3V_\omega/4$~\cite{Betchov}. The normalized weight $6h\,dh\,dr/T^3$ on the triangle of Eq.~(\ref{eq:triangle}) has mean $r=T/4$. Therefore
+\begin{equation}
+ \Phi(T,l)=\tfrac14(l^2+2\kappa T)V_\omega+o(l^2+\kappa T),\qquad
+ R^2(T,0)=2\kappa T^4 V_\omega+o(T^4).
+ \label{eq:vort}
+\end{equation}
+The second equality refers to coincident molecular pairs, with fixed positive $\kappa$. It is a smooth-flow limit. Extrapolation to the inertial range would require additional hypotheses.
+
+\subsection{From the coincident-pair dissipation relation}
+For this independent expansion also assume differentiable time dependence. In an interval of length $t$, Taylor expansion of the forward and adjoint conditional drift averages gives
+\begin{align}
+ \fvc_0^{(t)}&=\fvu_0+\tfrac t2(\mathrm D_s+\kappa\Delta)\fvu|_{s=0}+o(t),\\
+ \fvc_t^{(t)}&=\fvu_t-\tfrac t2(\mathrm D_s-\kappa\Delta)\fvu|_{s=t}+o(t)
+\end{align}
+in the first-gradient norm. The two velocity gradients have equal mean square by stationarity. Also $\av{\nabla\fvu:\nabla \mathrm D_s\fvu}=\av{M_{ij}M_{jm}M_{im}}=-V_\omega$, since the mean material derivative of the squared gradient vanishes. Set $Q_u=\nrm{\nabla\fvu}^2$ and $Z_u=\nrm{\Delta\fvu}^2$. Insert the expansions into Eq.~(\ref{eq:fdr}) using the two interval lengths as in Sec.~V. We find
+\begin{equation}
+ L_\pm(T,0)=12\kappa T+\tfrac43\kappa Q_u T^3
+              +\kappa T^4(\mp V_\omega-\kappa Z_u)+o(T^4).
+\end{equation}
+The Brownian term and the common turbulent cubic term both cancel. Their subtraction reproduces Eq.~(\ref{eq:vort}). For molecular dispersion and the single-direction Brownian-compensated result see Refs.~\cite{Saffman,Benveniste,Buaria}.
+
+\gsec{Kinetic-energy flux, velocity reconstruction and time reversal}\label{sec:reversal}
+\subsection{Reversing the motion}
+Set $u=0$ at the approach reading. Reversing the motion sends $\fvr_s$ to $\fvr_{-s}$, $\fvv_s$ to $-\fvv_{-s}$ and $g_s$ to $-g_{-s}$. Thus $\Pcal^{\rm rev}(s,t)=-\Pcal(-s,-t)$. Decompose the map into its even and odd parts,
+\begin{equation}
+ \eve=\tfrac12(\Pcal+\Pcal^{\rm rev}),\qquad
+ \odd=\tfrac12(\Pcal-\Pcal^{\rm rev}) .
+ \label{eq:rev}
+\end{equation}
+The two parts are symmetric under $s\leftrightarrow t$. Reflecting the three times about $T/2$ cancels $\eve$ at every $T$. Reversing the motion differs from changing the selected end. In a reversible ensemble $\odd=0$.
+
+\subsection{Velocity correlation at two lags from selection}
+For a stationary record extending to both sides of zero, put $C(s,t)=\E_+[\fvv_s\cdot\fvv_t]=\Ical[G_l(\fvr_0)\fvv_s\cdot\fvv_t]$. Stationarity gives
+$\Ical[G_l(\fvr_u)\fvv_s\cdot\fvv_t]=C(s-u,t-u)$. Differentiation at $u=0$ yields $4\Pcal=-(\partial_s+\partial_t)C$. Absolute continuity of the paths and the integrability in Sec.~\ref{sec:triangle} allow this operation in the weak sense. For a physical interpretation write $\fvu^i_t=\fvu_t(\vX^i_t)$, $\bar t=(s+t)/2$ and $q=(s-t)/2$. Exchangeability gives
+\begin{align}
+ C(\bar t+q,\bar t-q)
+ &=2\av{\fvu^1_q\cdot\fvu^1_{-q}}-2 M(\bar t,q),\nonumber\\
+ M(\bar t,q)&=\Ical[G_l(\fvr_0)\,\fvu^1_{\bar t+q}\cdot\fvu^2_{\bar t-q}] .
+ \label{eq:mutual}
+\end{align}
+Integrating over the other tracer removes $G_l$ from either single-particle term. The result depends only on $2q$ by stationarity. Thus $\Pcal(\bar t+q,\bar t-q)=\partial_{\bar t} M(\bar t,q)/2$ measures a change of mutual velocity correlation at \emph{every} fixed time gap.
+
+\subsection{The initial slopes measure the kinetic-energy flux}
+Observe $Y=\vX^1_\tau+\bm\xi$ with independent noise of density $H_l$. The observer knows the flow $\Qw$. From departure ($\tau=0$) estimate the velocity at $t$. From arrival ($\tau=T$) estimate it at $T-t$. Applying Sec.~\ref{sec:energy} with these targets gives half the minimum mean squared errors
+\begin{equation}
+ \mathcal E_\pm(t)=\tfrac12\min_{\widehat{\fvu}}\E|\fvu^1_{\tau\pm t}-\widehat{\fvu}(Y,\Qw)|^2
+  =\tfrac14 C(\pm t,\pm t),\qquad
+ \dot{\mathcal E}_\pm(t)=\mp\Pcal_l(\pm t,\pm t).
+ \label{eq:reconstruct}
+\end{equation}
+Both errors start at the kinetic energy unresolved by $H_l$. For continuous correlations Eq.~(\ref{eq:pass}) gives $\Pcal_l(0,0)=\Pi_l[\fvu,\fvu]$, hence Eq.~(14) of the Letter.
+
+\emph{Why does averaging over the interval halve the difference at short times?} Set $B(s,t)=[C(-s,-t)-C(s,t)]/4$. A common shift by $s+t$ takes $(-s,-t)$ to $(t,s)$. Since $C(t,s)=C(s,t)$, integration gives
+\[
+ B(s,t)=\int_0^{s+t}\Pcal_l(u-s,u-t)\,du=(s+t)\Pi_l+o(s+t),\qquad s,t\ge0.
+\]
+Instantaneous velocities give $\mathcal E_-(T)-\mathcal E_+(T)=B(T,T)=2T\Pi_l+o(T)$. For the path averages, expand the square of the time integral in Eq.~(\ref{eq:us}). Then $U_T-U_0=T^{-2}\int_0^T\int_0^T B(s,t)\,ds\,dt=T\Pi_l+o(T)$, since the mean of $s+t$ on the square is $T$.
+
+\emph{Finite time bins.} Replace $g_0$ by the change in $G_l$ across the bin divided by its duration $\delta$. For $I=[-\delta/2,\delta/2]$, denote a bin mean by an overbar. Stationarity at the two ends of $I$ gives
+\begin{align}
+ C_\delta(s,t)&=\Ical[G_l(\fvr_0)\,\overline{\fvv}_{I+s}\cdot\overline{\fvv}_{I+t}],\qquad
+ \overline{\fvv}_{I+s}=\delta^{-1}\int_{I+s}\fvv_a\,da ,\\
+ 4\delta\,\Pcal_{l,\delta}(s,t)&=
+ C_\delta(s-\delta/2,t-\delta/2)-C_\delta(s+\delta/2,t+\delta/2).
+ \label{eq:binshift}
+\end{align}
+For $\mathcal E_\pm^\delta(t)=C_\delta(\pm t,\pm t)/4$ write $D_\delta f(t)=[f(t+\delta/2)-f(t-\delta/2)]/\delta$. Then $D_\delta\mathcal E_\pm^\delta(t)=\mp\Pcal_{l,\delta}(\pm t,\pm t)$. At zero the difference straddles the observation. At $4\delta$ the rates are $3.887$ into the past and $2.230$ into the future, subject to finite-record edge effects.
+
+\gsec{The full map and its projection onto time span}\label{sec:bins}
+\subsection{Two different uses of a position record}
+The full map uses three bins $I,J=I+s,K=I+t$ of width $\delta$, centered at $0,s,t$. On each nondiffusive pair $\Delta_I G_l=\int_I g_u\,du$ and $\Delta_J\fvr=\int_J\fvv_a\,da$, and likewise on $K$. Hence
+\begin{equation}
+ \Pcal_{l,\delta}(s,t)=
+ \frac{\Ical[\Delta_I G_l\,\Delta_J\fvr\cdot\Delta_K\fvr]}{4\delta^3}
+ =\tfrac14\Ical[\bar g_I\,\overline{\fvv}_J\cdot\overline{\fvv}_K] .
+ \label{eq:bins}
+\end{equation}
+The first expression uses the coordinates of both particles at up to six times. The second averages three velocity factors independently over their bins, allowing overlaps. Equality of the two products before averaging uses no stationarity. For molecular motion $\dot{\fvr}$ is no longer the fluid velocity difference and this substitution fails.
+
+Keeping only the dispersion difference $R^2$ in Eq.~(\ref{eq:directR}) gives less information. Split the cube of three integrations over an interval of length $N\delta$ into $N^3$ bins. For a given triple let $i,j$ be the bin indices of the velocity readings relative to the bin of $g$. Their span index is
+\begin{equation}
+ m(i,j)=\max(0,i,j)-\min(0,i,j)=\max(|i|,|j|,|i-j|) .
+\end{equation}
+At $m<N$ the triple translates $N-m$ ways. All translate averages coincide by stationarity. With $S_m=\sum_{m(i,j)=m}\Pcal_{l,\delta}(i\delta,j\delta)$ the cube gives
+\begin{equation}
+ \frac{R^2(N\delta,l)}{4\delta^3}=\sum_{m=0}^{N-1}(N-m)S_m .
+ \label{eq:discrete}
+\end{equation}
+At $m=0$ there is one value, $S_0=R^2(\delta,l)/(4\delta^3)$. For $m>0$ the six sides of the constant-span hexagon give $6m$ lattice points, counting each vertex once. A centered second difference in $N$ selects just one hexagon,
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{S_m}{6m}=\frac{R^2((m+1)\delta,l)-2R^2(m\delta,l)+R^2((m-1)\delta,l)}
+                         {24m\delta^3}.}
+ \label{eq:ring}
+\end{equation}
+Opposite points of each hexagon cancel the even part exactly. The remaining mean also loses all variation of the odd part around that hexagon. Even for an exactly known $R^2$, the separate time orderings require additional observations.
+
+\subsection{The continuous interpretation and the molecular correction}
+For $T\ge\delta>0$, set $\alpha=8\kappa$ and $l'=\sqrt{l^2+\alpha\delta}$. Integrate Eq.~(\ref{eq:inversion}) in two independent directions, one at fixed $l$ and one along a characteristic. With $h=T-\delta+u+v$, the result is
+\begin{equation}
+ \frac{R^2(T+\delta,l)-R^2(T,l)-R^2(T,l')+R^2(T-\delta,l')}{24T\delta^2}
+ =\frac{1}{\delta^2}\int_0^\delta\!\!\int_0^\delta
+       \frac hT\Acal_\kappa(h,\sqrt{(l')^2-\alpha v})\,du\,dv .
+ \label{eq:band}
+\end{equation}
+The weights integrate to one. At $\kappa=0$ the density over spans is $h(\delta-|h-T|)_+/(T\delta^2)$. In particular, a mean at one discrete span $m=T/\delta$ in Eq.~(\ref{eq:ring}) is an average over a band of continuous spans. The bin centers have a single span, but the three times inside the bins can move. No assumption of slow variation is needed.
+
+\subsection{How three durations select a range of spans}
+At zero diffusivity put $x=h/T$ and $b=\delta/T$. One duration gives $\Phi(T,l)$. Three give the centered second difference of $R^2$ divided by $24T\delta^2$. Both are weighted means of $\Acal(xT,l)$ over $x\ge0$. The respective densities follow from Eqs.~(\ref{eq:triangle}) and (\ref{eq:band}),
+\[
+ W_1(x)=6x(1-x)_+,\qquad W_3(x)=x(b-|x-1|)_+/b^2,\qquad z_+=\max(z,0).
+\]
+For $h<T-\delta$ the contribution is linear in duration at all three readings and cancels. Figure~\ref{fig:widths} uses $b=1/2$. As $b\to0$ one recovers $\Acal(T,l)$ at continuity points. No choice of $b$ separates orderings at a given span.
+
+\gsec{An independent velocity measurement of the three-lag average}\label{sec:rect}
+\subsection{Where to put the change of pair weight}
+For a single nondiffusive pair take times $x<y$, put $h=y-x$, $\mathcal G_s=G_l(\fvr_s)$ and $g_s=\dot{\mathcal G}_s$. Write $\mathfrak a(x,y)$ for the average over the middle time $t$ and the three placements of $g$, before averaging over pairs. Then
+\begin{align}
+ 12h\,\mathfrak a(x,y)=\int_x^y\!\!
+ [g_x\,\fvv_t\cdot\fvv_y+g_t\,\fvv_x\cdot\fvv_y+g_y\,\fvv_x\cdot\fvv_t]\,dt .
+ \label{eq:three}
+\end{align}
+Stationarity gives $\Ical[\mathfrak a(x,y)]=\Acal(h,l)$. The weighted approach rate is measured first, between the velocity readings or last, respectively. Under time reversal the first and last terms exchange places and change sign. The middle term changes sign.
+
+\begin{figure}[ht]
+\centering
+\input{span}
+\caption{(a) The weighted approach rate $g_u$ (square) can be measured before, between or after the two relative velocities (dots). The horizontal span $h$ stays fixed as the middle time moves. (b) For molecular pairs the integration in Eq.~(\ref{eq:triangle}) also samples widths $\sqrt{l^2+8\kappa r}$ on the triangle $0\le r\le T-h$. The shading increases with the integration weight $h$.}
+\label{fig:span}
+\end{figure}
+
+\subsection{What is exact on a single pair}
+Let $F(x,y)=(\mathcal G_y-\mathcal G_x)|\fvr_y-\fvr_x|^2$. Applying one derivative at each end yields
+\begin{align}
+ -\tfrac12\partial_x\partial_y F
+ &= g_x(\fvr_y-\fvr_x)\cdot\fvv_y+
+ (\mathcal G_y-\mathcal G_x)\fvv_x\cdot\fvv_y+g_y\,\fvv_x\cdot(\fvr_y-\fvr_x)
+ =12h\,\mathfrak a(x,y).
+ \label{eq:mixed}
+\end{align}
+Integrating over $x\in[s,s+\delta]$ and $y\in[s+T,s+T+\delta]$, with $T>\delta$, gives an average of $h\,\mathfrak a(x,y)/T$ equal to
+\begin{equation}
+ \frac{F(s,s+T+\delta)-F(s,s+T)-F(s+\delta,s+T+\delta)+F(s+\delta,s+T)}
+ {24T\delta^2}.
+ \label{eq:rect}
+\end{equation}
+This formula holds pair by pair. We call the combination of four terms in Eq.~(\ref{eq:rect}) the shifted estimate. The ordinary three-lag estimate in Fig.~\ref{fig:widths} uses $s$ for all starts and the same three durations. With $H(s)=F(s,s+T)-F(s,s+T-\delta)$, ordinary minus shifted is $[H(s+\delta)-H(s)]/(24T\delta^2)$. Its stationary mean vanishes. For starts on a grid of step $\delta/2$, the sum telescopes to a contribution from the edges of the record. The same pairs with the same normalization must be used at all corners.
+
+\subsection{What is computed independently}
+We integrate Eq.~(\ref{eq:three}) directly inside the rectangle. The velocity sample supplies both relative velocities and, together with simultaneous positions, the signed weight $g$. Using endpoint differences for all three integrals on the same records would simply implement Eq.~(\ref{eq:mixed}) twice.
+
+As a check on the same pairs, a separate implementation summed all pairs among 192 randomly sampled group leaders, integrating the middle time first instead of fixing the time of $g$. At $32\eta$, $T=0.144$, $\delta=0.072$, without the column correction of Sec.~\ref{sec:archive}, Eq.~(\ref{eq:rect}) gave $0.709987$ and direct quadrature $0.709864$. Section~\ref{sec:errors} uses disjoint tracer sets.
+
+\gsec{TURB-Lagr records and sampling}\label{sec:archive}
+\subsection{One flow and two sets of tracers}
+TURB-Lagr~\cite{TURB} records forced homogeneous isotropic turbulence at $Re_\lambda\simeq310$ in a periodic cube of side $2\pi$ ($1024^3$ grid). The \texttt{traj3d} dataset in \texttt{full\_traj\_tracers.h5} has 327\,680 tracks of 2\,000 frames spaced by $\Delta t=0.00225$, about one large-eddy time in total. Channels 1--6 give unwrapped positions and interpolated velocities. We use archive units, nominal $\eta=0.0042$ and $\tau_\eta\simeq0.023$, without calibrating to dissipation. Pair widths $8\eta,16\eta,32\eta$ correspond to $0.0336,0.0672,0.1344$.
+
+Tracers were released in fours~\cite{Pantea}. In the first 1\,024 records each initial point has three neighbors within $0.005$. Even the group leaders in this prefix occupy a narrow slab, giving Gaussian mass near $110$ at $32\eta$ instead of one. We sampled one leader per group across the file using zero-based indices
+\begin{equation}
+ 4\,\mathrm{permutation}(81\,920)[0:24\,576] ,
+\end{equation}
+with NumPy PCG64 seed $20261225$. We compare positions on A (first 12\,288) with recorded velocities weighted by simultaneous separation on B (remainder). They share the flow and have disjoint release groups.
+
+\subsection{Weight of a pair}
+Let $n=12\,288$ and let $k_i$ be the original record index of tracer $i$. The initial positions are consistent with $20$ group leaders per column of a $64\times64$ partition of the first two coordinates. The correspondence $c_i=\lfloor k_i/80\rfloor$ is an inference from the recorded ordering. For an observable $Y_{ij}$ symmetric in the tracers we estimate $\Ical[Y]$ at each origin by
+\begin{equation}
+ \widehat{\Ical}[Y]=\frac{(2\pi)^3}{\binom{n}{2}}
+ \sum_{i<j}\frac{81919}{81920}
+ \left(1+\frac{\mathbf{1}_{\{c_i=c_j\}}}{19}\right)Y_{ij}.
+ \label{eq:weights}
+\end{equation}
+Under independent uniform sampling within these columns the factor is the ratio of column probabilities for two uniform draws to those for draws without replacement. There are $19$ possible other leaders in the same column and $20$ in each other column. We tested omitting this small correction. The Gaussian mass in the three-lag measurements at $32\eta$ ranges from $0.995$ to $0.997$ on A and from $1.004$ to $1.008$ on B. We do not normalize the pair sums by this empirical mass.
+
+In the pair sums we use the nearest periodic image within $4l$ for $G_l,\nabla G_l$ and unwrapped displacements. The bin identity uses the full kernel. We check cutoff and quadrature errors separately.
+
+\subsection{The two selections in Fig.~1}
+For Fig.~1 and Movies~S1 and S2 we pool A and B. Both rows of the figure use frames 872 and 1128 (zero based), $T=0.576$, and weights $a_i\propto H_l(\vX_\tau^i-\bm Y)$ about $\bm Y=(\pi,\pi,\pi)$, normalized to $\sum_i a_i=1$. Use the nearest periodic image at the selected end and the same translation along the path. At $32\eta$ the effective counts $1/\sum_i a_i^2$ at departure and arrival are only 1.3 and 1.6. For this illustration we use $l=128\eta=0.5376$, giving 102 and 90. We plot every fourth frame for the 79 and 66 paths within $l$ in three dimensions at the selected end. All 24\,576 tracks enter the histograms (bin width $0.5$, tails in the outer bins). With weights held fixed over the interval the black chord has slope $\sum_i a_i w_y^i$. The two slopes are $-1.62$ and $+0.33$ in archive units. Section~\ref{sec:movies} describes the movies.
+
+\subsection{Time grids}
+The square map uses $\delta=16\Delta t=0.036$. All $17^2$ offset pairs use the same 108 starts of $I$ at frames $128,144,\ldots,1840$ and range from $-8\delta$ to $8\delta$. For Fig.~3 we use the nominal turnover time $\tau_l=\tau_\eta(l/\eta)^{2/3}$, rounded to $0.23$ at $32\eta$. This fixes only the horizontal units. No scaling law enters the estimators. For the three-lag comparison, $T/\Delta t=16,32,48,64,96,128,192,256,320,384,512$, $\delta=T/2$. Starts advance from zero by $\delta/2$ while the longest interval fits. Trapezoidal velocity integration uses every frame, quadrature in the time of $g$ every second frame. Lags and nearby starts share observations.
+
+\gsec{Accuracy within the record and variation across time windows}\label{sec:errors}
+\subsection{Position and velocity estimates}
+We check two reconstructions separately. Write $X$ for positions on A and $U$ for velocities on B. With equal weights for all $N$ entries, the relative error is $e=\|X-U\|/\|U\|$ and the absolute root-mean-square error is $\|X-U\|/\sqrt N$. No coefficients are fitted.
+
+For the full map in Fig.~2 ($N=289$), $e=1.06\%$ overall, $0.69\%$ for the even part and $2.17\%$ for the odd part. Exchanging A and B gives $1.07\%$ overall. Two quadratures on A alone differ by just $0.01\%$. For the span average from three durations ($N=11$), $e=1.39\%$ at $32\eta$ [Fig.~\ref{fig:widths}(c)]. These comparisons check the measurement procedure within one flow. The identities concern the same pairs or ensemble means. The differences between tracer samples are not errors in the identities.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.922\linewidth]{widths.pdf}
+\caption{The three-lag observable in Eq.~(\ref{eq:band}) for $\kappa=0$ and $\delta=T/2$. Ordinates have units of velocity squared per time. Circles and bars use positions on A. Curves and shading use velocities on B. The bars and shading show one tracer jackknife standard error. Fewer close pairs contribute at smaller $l$.}
+\label{fig:widths}
+\end{figure}
+
+\noindent The first two errors use common starts, the third uses Eq.~(\ref{eq:rect}) and the last exchanges samples.
+\stbl{crrrr}{$l/\eta$ & Absolute RMS & Relative RMS & Shifted & A and B exchanged\\\midrule
+8 & 0.032 & 6.75\% & 6.45\% & 6.04\%\\
+16 & 0.015 & 2.41\% & 1.98\% & 1.77\%\\
+32 & 0.011 & 1.39\% & 0.99\% & 1.03\%\\}
+
+\subsection{Which uncertainty is measured?}
+For each sample remove in turn one of 16 equal groups of randomly ordered tracer labels, deleting every pair incident to a removed tracer. For the resulting estimates $Y_{(-j)}$, the jackknife variance is $(15/16)\sum_j(Y_{(-j)}-\overline{Y}_{(-)})^2$. We form contrasts before computing their errors. This measures sensitivity to tracer selection within the flow. Many pairs share a tracer. Neither the pairs, the offsets, nor the overlapping time windows provide independent replicates.
+
+Splitting the archive in half gives the following relative errors at $32\eta$. All bins lie within the indicated half.
+\stbl{lrrrr}{Half for positions / velocities & Map & Odd part & Three lags & Shifted\\\midrule
+First / first & 1.99\% & 3.11\% & 1.06\% & 1.16\%\\
+First / second & 16.41\% & 9.65\% & 13.96\% & 13.75\%\\
+Second / first & 14.37\% & 9.40\% & 13.14\% & 11.82\%\\
+Second / second & 1.58\% & 2.23\% & 2.54\% & 1.98\%\\}
+Few starts fit the longest bands. These comparisons do not measure uncertainty across flows.
+
+\gsec{The size of the even part and the information lost at fixed span}\label{sec:contrast}
+\subsection{What the diagonal and the full square measure}
+At positive lag Eq.~(\ref{eq:rev}) gives $-\eve(t,t)=(\dot{\mathcal E}_++\dot{\mathcal E}_-)/2$ and $\odd(t,t)=(\dot{\mathcal E}_--\dot{\mathcal E}_+)/2$. For the bin averages in Fig.~2 replace derivatives by $D_\delta$ as in Sec.~\ref{sec:reversal}. At $4\delta$ the half-sum is $3.06$ and the half-difference $0.83$.
+
+On a symmetric grid the products of opposite parities cancel at opposite lags. With equal weights, Eq.~(\ref{eq:rev}) is orthogonal. On the $17\times17$ square at $32\eta$ we obtain
+\begin{equation}
+ \frac{\|U_{\rm e}\|^2}{\|U\|^2}=84.6\%,\qquad
+ \frac{\|X_{\rm e}\|^2}{\|X\|^2}=84.8\%,\qquad
+ \frac{X_{\rm e}\cdot U_{\rm e}}{X\cdot U}=84.7\%.
+ \label{eq:share}
+\end{equation}
+The last ratio uses cross products across the two samples. The $85\%$ in the Letter refers to the squared correlation on this grid. It is neither an energy fraction nor a fraction of reversible trajectories. Squaring before summing removes the sign cancellation.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{window.pdf}
+\caption{(a) The square used for Eq.~(\ref{eq:share}). The colored boundaries illustrate spans $m=4,8$. All $217$ points on or inside the larger hexagon belong to complete spans. (b) A separate window test with fixed resolution $\delta=0.036$ and 60 common origins. The share unchanged by reversal and the variation of the odd part explained by dispersion have different denominators. They need not sum to unity.}
+\label{fig:window}
+\end{figure}
+
+\subsection{What can nine numbers predict?}
+\emph{Example.} For $\delta=0.036$ and $m=4$, the three durations $0.108$, $0.144$, $0.180$ give $0.836$ from positions on A (116 starts). The mean over 24 cells of the corresponding hexagon is $0.862$ from velocities on B (108 starts). Equation~(\ref{eq:ring}) equates ensemble means. The ordering test uses a wider grid (Sec.~\ref{sec:checks}).
+
+On the complete hexagons $m=0,\ldots,8$ define $U_{\rm o}$ by Eq.~(\ref{eq:rev}). Let $A_m$ replace each entry by the velocity mean over its own hexagon, and let $B_m$ instead use the position estimate on A from Eq.~(\ref{eq:ring}), including the separate $m=0$ value. Below $A_m$ and $B_m$ denote the arrays expanded back over all $217$ points. Compare
+\begin{equation}
+ f_{\rm span}=\frac{\|A_m\|^2}{\|U_{\rm o}\|^2},\qquad
+ \mathcal S(Y)=1-\frac{\|U_{\rm o}-Y\|^2}{\|U_{\rm o}-\overline U_{\rm o}\|^2},\qquad Y=A_m,\ B_m ,
+\end{equation}
+where $\overline U_{\rm o}$ is the grand mean and $\mathcal S$ is the coefficient of determination. At $32\eta$ the velocity means retain $97.7\%$ of the squared odd part and explain $73.2\%$ of its variation about that mean. The nine position predictions explain $71.0\%$. The high uncentered fraction partly reflects a common offset. On this hexagonal domain the span projection retains just $14.8\%$ of the squared \emph{full} map.
+
+In Fig.~\ref{fig:window}(b) a $65\times65$ grid extends to $\pm32\delta$, with 60 common starts and $g$ evaluated every second frame. For $m\le2,4,8,12,16,24,32$ the even fraction rises from $60.2\%$ to $92.1\%$. The accuracy of the span average varies nonmonotonically. A large even fraction need not imply simple odd structure.
+
+\gsec{What time ordering adds to the span average}\label{sec:checks}
+\subsection{Two ways to compare the same measurements}
+In Fig.~3(a) and Movie~S3 the three bin centers are $0,h/2,h$. Let $\Pcal=\Pcal_{l,\delta}$ with $l=32\eta$, $\delta=0.036$. On the wider grid of Sec.~\ref{sec:contrast}, form
+\begin{equation}
+ O(h)=\tfrac12[\Pcal(h/2,h)+\Pcal(-h/2,-h)],\qquad
+ M_{\rm mid}(h)=\Pcal(-h/2,h/2).
+ \label{eq:orders}
+\end{equation}
+$O$ averages $g$ first and last. For $g$ in the middle, reflection exchanges the velocities and leaves their dot product unchanged. Both expressions thus select the reversal-odd part by Eq.~(\ref{eq:rev}). The weight $g$ counts approach positively and separation negatively. We do not condition on a closest approach.
+
+\emph{Common span $h$.} Figure~3(b) compares $O(h)$ with $M_{\rm mid}(h)$ at $h=2\delta,4\delta,\ldots,32\delta$, using the same 60 origins of the $g$ bin. Values are in units of velocity squared per time. Movie~S3 pauses at $h=0.216$.
+\stbl{rclrrr}{$h$ & $h/\tau_l$ & Measurement & $O(h)$ & $M_{\rm mid}(h)$ & Difference\\\midrule
+$0.216$ & $0.94$ & Positions on A & $0.841$ & $0.538$ & $0.304\pm0.029$\\
+        &        & Velocities on B & $0.878$ & $0.501$ & $0.377\pm0.024$\\
+$0.576$ & $2.50$ & Positions on A & $0.578$ & $0.053$ & $0.525\pm0.022$\\
+        &        & Velocities on B & $0.597$ & $0.062$ & $0.535\pm0.036$\\}
+Differences precede rounding. The table gives tracer jackknife errors on the differences and Fig.~3 shades those on the individual velocity estimates (Sec.~\ref{sec:errors}). Inspection of the map suggested this comparison. At the shortest span $0.072$ the ordering reverses ($1.265$ versus $1.352$ on B). The data establish no universal crossover.
+
+\emph{Common velocity lag $a$.} In the outer rows the velocities are $h/2$ apart and in the middle row they are $h$ apart. Figure~3(c) therefore pairs $O(2a)$ with $M_{\rm mid}(a)$ at all eight common lags $a=2\delta,4\delta,\ldots,16\delta$. At $a=0.288$, B gives $0.597$ versus $0.317$ and A gives $0.578$ versus $0.326$. These are the same entries as in (b), with no interpolation. The spans now differ. Neither span nor lag alone describes the map. This comparison establishes no causal sequence.
+
+\emph{Separating speed from turning.} In Eq.~(\ref{eq:bins}) write $\Delta_J\fvr\cdot\Delta_K\fvr=D-D(1-\cos\theta)$, with $D=|\Delta_J\fvr||\Delta_K\fvr|$ and $\theta$ the angle between the two displacements. Both terms vanish for $D=0$. The second measures turning weighted by speed. Both retain the signed factor $\Delta_I G_l$, so neither contribution to the contrast has a prescribed sign.
+
+\subsection{Changing bin size and spatial width}
+Each row uses nine span indices. Increasing $\delta$ increases both span and averaging time. Position estimates use common starts admitting durations up to $9\delta$. For $g$ we use every frame on the main square and every second frame on the additional grids.
+\stbl{cccccc}{$l/\eta$ & $\delta$ & $8\delta$ & $f_{\rm span}$ & $\mathcal S(A_m)$ & $\mathcal S(B_m)$\\\midrule
+16 & 0.036 & 0.288 & 90.2\% & 29.1\% & 26.1\%\\
+32 & 0.036 & 0.288 & 97.7\% & 73.2\% & 71.0\%\\
+16 & 0.072 & 0.576 & 80.6\% & 18.0\% & 13.4\%\\
+32 & 0.072 & 0.576 & 90.7\% & 51.1\% & 48.0\%\\
+16 & 0.144 & 1.152 & 74.7\% & 44.4\% & 38.6\%\\
+32 & 0.144 & 1.152 & 83.8\% & 69.1\% & 66.9\%\\}
+
+\subsection{Controls on the implementation}
+In a sample of 2\,048 tracers at $32\eta$ the relative RMS changes were below $0.03\%$ for either map without column correction and $0.001\%$ for the velocity map with cutoff increased from four to five widths. Using every second frame for $g$ changed the map by $0.015\%$ and the three-lag curve by $0.011\%$. Doubling the number of origins changed the curve by about $0.47\%$. Removing all velocity channels and integrals left the position estimates unchanged.
+
+\gsec{Relation to previous work and scope of the conclusions}\label{sec:prior}
+\subsection{Pair dispersion, irreversibility and the cascade}
+The Ott--Mann--Gaw\k{e}dzki relation~\cite{Ott,FGV,Drivas} gives $\partial_t\av{|\fvv_t|^2}|_{t=0}\simeq-4\etd$ at fixed initial separation $\fvr$ in the inertial range. The exact Gaussian average is $\partial_t\E_+[|\fvv_t|^2]|_{t=0}=-4\Pi_l$. Section~VIII interprets one quarter of this slope as the initial rate of change of half the minimum mean squared prediction error.
+
+Sawford, Yeung and Borgas~\cite{Sawford} compared forward and backward dispersion numerically. Jucha \emph{et al.}~\cite{Jucha} measured the cubic law at fixed separation and discussed the crossover to Richardson dispersion~\cite{Richardson}. Other probes of irreversibility include single snapshots~\cite{FF}, changes of relative kinetic energy~\cite{Xu,Gallon} and alignment of relative velocity with separation~\cite{Shnapp}.
+
+Benveniste and Drivas~\cite{Benveniste} gave exact finite-time formulas involving accelerations, including for stochastic paths. For Gaussian selection the conditioned relative velocities of Bragg, Ireland and Collins~\cite{Bragg} give $L_\pm=\int_0^T\int_0^T C(\pm s,\pm t)\,ds\,dt$. Shifting both arguments of $C$ transfers a derivative to the spatial weight. The curvature of $R^2$ recovers a span average of the resulting three-time correlation. The full map requires more of the record.
+
+Drivas~\cite{Drivas} used smoothed pair selection, trajectories of mollified velocities and ordered limits to recover a local energy anomaly with the opposite sign convention. We follow the underlying trajectories and filter the marks. This gives a spatially averaged transfer at finite resolution.
+
+Relative entropy compares forward and reverse experiments in statistical mechanics~\cite{Kawai,Chetrite}. Here the two selections weight opposite ends of one chronological ensemble. Each divergence measures unresolved energy after rescaling. Their difference can have either sign.
+
+\subsection{Displacement, passive transport and molecular diffusion}
+Scalar statistics under an imposed gradient involve backward dispersion~\cite{Borgas,Sawford,Buaria}. Bos and Bertoglio~\cite{Bos} study accumulated displacement. Equation~(\ref{eq:fdr}) applies the scalar fluctuation--dissipation relation of Drivas and Eyink~\cite{FDR} to affine data. Their kinetic-energy relation includes a pressure gradient. Our mark remains fixed, so measuring its resolved loss requires only endpoints. The short-time limit recovers the mean filtered kinetic-energy flux. The shift in squared width in Eq.~(\ref{eq:triangle}) and vortex stretching in Eq.~(\ref{eq:vort}) concern molecular diffusion, untested by our nondiffusive data.
+
+For a stationary passive scalar driven by an independent, centered Gaussian source white in time, an increment across $r$ has a Gaussian law at fixed flow. With $V_r$ its conditional variance, the flatness is $3\av{V_r^2}/\av{V_r}^2$. Two conditionally independent copies of the pair estimate of $V_r$ in the same flow give a four-particle observable. In the Kraichnan model the fourth-order anomaly was obtained in expansions at large dimension~\cite{CFKL} and a small velocity roughness exponent~\cite{GK}. Whether the same configurations favor strong transfer of mark energy in Navier--Stokes turbulence is an open question.
+
+\subsection{Two cubic laws and two orders of limits}
+At a fixed inertial-range separation scale $l$ with $T\ll\tau_l=(l^2/\etd)^{1/3}$, the leading ballistic terms in $R_\pm^2$ cancel and $R^2\simeq4\etd T^3$. At $\tau_l\ll T\ll\tau_L$ a different question arises. Have the particles forgotten the selected separation while remaining in the inertial range? If $R_\pm^2/(\etd T^3)$ approach Richardson constants $g_\pm$, then $3l^2/(2\etd T^3)=\tfrac32(\tau_l/T)^3$ is negligible. In this regime Eqs.~(\ref{eq:defs}) and (\ref{eq:us}) imply
+\[
+ g_+\simeq\frac{4U_0}{\etd T}=\frac{l^2K_+}{\etd T^3},\qquad
+ g_-\simeq\frac{4U_T}{\etd T}=\frac{l^2K_-}{\etd T^3},\qquad
+ g_--g_+\simeq\frac{4\Phi}{\etd}.
+\]
+Eyink and Drivas~\cite{ED} conjectured a link between cascade direction and the sign of dispersion asymmetry. For a direct cascade, $g_->g_+$ would mean that the marks of neighbors at arrival have a larger variance than those of neighbors at departure, averaged over the centers and the flow. Positivity of the instantaneous flux $\Pi_l$ alone does not control the unequal-time correlation in Eq.~(\ref{eq:cube}).
+
+In a limiting inviscid ensemble satisfying Sec.~\ref{sec:info}, let $\Pi_l\to\etd$ as $l\downarrow0$. For continuous correlations, taking $T\downarrow0$ first gives $\Pi_l$ and then $\etd$ as $l\downarrow0$. In reverse order, Eq.~(\ref{eq:us}) gives $\lim_{l\downarrow0}\Phi(T,l)=(B_T-B_0)/T$. If coincident branches then obey $4T^2B_0\sim g_+\etd T^3$ and $4T^2B_T\sim g_-\etd T^3$ as $T\downarrow0$, the result is $(g_--g_+)\etd/4$. These identities establish neither Richardson scaling nor inequality of the limits. A record at one Reynolds number cannot decide either issue.
+\gsec{Guide to the three movies}\label{sec:movies}
+\subsection{Movie S1. A material label and a changing neighborhood}
+Tracer 190552 (zero-based index) turns sharply. We show all 257 frames of its unwrapped $x,y$ displacement and its velocity in Fig.~1's interval. The chord divided by $T$ gives the fixed mark $(-0.47,1.45)$ in projection. Arrows on the path use a time multiplier of $0.072$. In velocity space they share an origin.
+
+At 14 seconds the upper clock runs from $T$ to 0 and the lower from 0 to $T$. The marks and displayed paths in each row stay fixed. At time $s$ all tracers contribute to the histogram at $\bm Y$. For bin $B$,
+\[
+ p_s(B\mid\bm Y)=\sum_i a_i(s,\bm Y)\,\mathbf 1_{\{w_y^i\in B\}},\qquad
+ a_i(s,\bm Y)=\frac{H_l(\vX_s^i-\bm Y)}{\sum_j H_l(\vX_s^j-\bm Y)}.
+\]
+The bars coincide at $T/2$ and finish at the outlines in Fig.~1. Transporting the endpoint weights used for the black chords would freeze each histogram. After the opening we sample every fourth frame. Movies S1 and S2 interpolate for display.
+
+\subsection{Movie S2. Filtering at successive times in the same interval}
+At left we show the local mean of $w_y$ on $z=\pi$ and a circle of radius $l$ centered as in Fig.~1. Dots from the first 4\,096 tracers fade to zero at distance $0.30$ from the plane. All 24\,576 tracers enter the background and the energy curves, which use all three components throughout the box.
+
+Pick a tracer uniformly among $N$ and observe its position with Gaussian error. Normalize the nearest-image weights $H_l(\vX_s^i-\bm Y)$ over centers $\bm Y$ on a periodic $32^3$ grid for each tracer $i$ to obtain $b_{iY}$. Set $p_Y=\sum_i b_{iY}/N$, $a_{iY}=b_{iY}/(Np_Y)$. Then
+\begin{align*}
+ \bm m_Y&=\sum_i a_{iY}\fvw_i,\qquad
+ E(s)=\tfrac12\sum_Y p_Y|\bm m_Y|^2,\qquad
+ U(s)=\tfrac12\sum_Y p_Y\sum_i a_{iY}|\fvw_i-\bm m_Y|^2,\\
+ E(s)+U(s)&=\tfrac1{2N}\sum_i|\fvw_i|^2=3.679\quad\text{(rounded)} .
+\end{align*}
+Weighting centers by $p_Y$ makes the split exact in this sample (Sec.~\ref{sec:energy}). The plane uses periodic bicubic interpolation. A $40^3$ grid changes each energy by less than $10^{-7}$ at $0,T/2,T$. Over 65 samples $E$ starts at $2.369$, peaks at $2.482$ and ends at $1.836$. The net loss is $0.534$ before rounding the endpoints. Testing Eq.~(5) of the Letter requires averaging over intervals.
+
+\subsection{Movie S2. Reading the two ends}
+At 25 seconds tracers 190552 and 104980 approach, then separate. For each $[0,s]$ use their three-dimensional distance and equal prior odds. By Eq.~(6) of the Letter the probability of selection at 0 is
+$[1+\exp\{(r_0^2-r_s^2)/l^2\}]^{-1}$.
+At $s=T$ the log odds favor departure by $1.40$ nats. Relative entropies require averaging over pairs drawn from the two laws.
+
+\subsection{Movie S3. What pair dispersion leaves unresolved}
+Follow the circle and square along the diagonal of Fig.~2(a). At four bins, changing the future sign gives the two growth rates in Fig.~2(d). At 18 seconds return to the signed map. Reversal interchanges the cells and changes their signs. The common growth ($3.06$) cancels in the asymmetry and the half-difference ($0.83$) survives. The percentages use the full square (Sec.~\ref{sec:contrast}).
+
+At 33 seconds compare the three rows of Fig.~3(a) at fixed span $h$. At 50 seconds keep the gap $a$ between velocities fixed instead. The brackets show what is held fixed. Lines and symbols use the velocity and position samples of Sec.~\ref{sec:checks}. The pauses show $h=0.216$ and $a=0.288$ in archive units.
+
+\clearpage
+\input{references}
+\end{document}

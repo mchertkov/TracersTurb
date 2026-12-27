@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\sffamily\footnotesize,text=ink}]
+\begin{scope}
+\node[anchor=west,font=\bfseries\sffamily\footnotesize] at (-.08,2.82) {(a) Three times};
+\foreach \y/\i in {2.14/0,1.51/1,.88/2}{
+ \draw[grayline!75] (.08,\y)--(3.69,\y);
+ \foreach \x/\j in {.41/0,1.66/1,3.33/2}{
+ \ifnum\i=\j
+ \fill[fire] (\x-.085,\y-.085) rectangle (\x+.085,\y+.085);
+ \else
+ \fill[sea] (\x,\y) circle(.073);
+ \fi
+ }}
+\draw[ink,<->] (.41,.48)--(3.33,.48)node[midway,fill=white] {$h$};
+\node at (1.85,.02) {span of the observations};
+\end{scope}
+\begin{scope}[shift={(4.83,.51)},x=2.79cm,y=1.85cm]
+\node[anchor=west,font=\bfseries\sffamily\footnotesize] at (-.24,1.25) {(b) Molecular diffusion};
+\begin{scope}
+\clip (0,0)--(0,1)--(1,0)--cycle;
+\shade[left color=sea!5!white, right color=sea!93!white] (0,0) rectangle (1,1);
+\end{scope}
+\draw[ink,thick] (0,1)--(1,0);
+\draw[grayline,->] (0,0)--(1.16,0);
+\draw[grayline,->] (0,0)--(0,1.12);
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[anchor=east] at (-.025,1) {$1$};
+\node[anchor=east] at (-.02,.50) {$r/T$};
+\node at (.50,-.265) {$h/T$};
+\draw[fire,ultra thick,->] (.36,.02)--(.36,.62);
+\node[font=\sffamily\scriptsize,align=left,anchor=west] at (.53,.72) {larger\\width};
+\draw[grayline,->] (.56,.61)--(.385,.50);
+\end{scope}
+\end{tikzpicture}

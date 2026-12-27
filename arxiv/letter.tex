@@ -1,0 +1,163 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\input{common}
+\hypersetup{pdftitle={What Does the Time Asymmetry of Turbulent Pair Dispersion Measure?}}
+\begin{document}
+\title{\lettitle}
+\byline
+\begin{abstract}
+What does the time asymmetry of turbulent pair dispersion measure over a turnover time? We mark each tracer by its path-averaged velocity. For Gaussian clouds, the asymmetry measures mark energy transfer from mean to internal cloud motion and determines the change in minimum mean squared error when inferring the mark from a noisy position. Varying the duration yields a three-time velocity correlation averaged at fixed span. At zero span it gives the kinetic-energy flux. TURB-Lagr data reveal a dependence on approach timing that the average hides, offering a test for reduced Lagrangian models.
+\end{abstract}
+\maketitle
+
+Kolmogorov's celebrated $4/5$ law~\cite{K41} relates the inertial-range energy flux to the third moment of longitudinal velocity increments measured at equal time. What is its Lagrangian counterpart? Take two nearby fluid particles. How far apart were they a time $T$ ago? How far apart will they be a time $T$ from now? In three dimensions their mean squared separation is typically larger in the past~\cite{Sawford,Jucha,Bragg,Buaria}.
+
+At short times the Ott--Mann--Gaw\k{e}dzki relation~\cite{Ott,FGV,Drivas,FF} links the initial change in mean squared relative speed to the energy flux. For inertial-range pairs Jucha \emph{et al.}~\cite{Jucha} measured a backward excess $4\etd T^3$, where $\etd$ is the mean dissipation rate per unit mass. Drivas~\cite{Drivas} related a smoothed short-time asymmetry to the local energy anomaly.
+
+Over a turnover time at its initial scale, a tracer cloud can change substantially in both size and shape. Previous studies have related finite-time dispersion to accelerations~\cite{Benveniste} and conditioned relative velocities~\cite{Bragg}, and identified velocity alignments that distinguish the past from the future~\cite{Shnapp}. One question remains open. \emph{What energy transfer does the dispersion asymmetry measure over a whole turnover time?}
+
+Our starting idea is to color each tracer by its displacement per unit time (Fig.~\ref{fig:pairs}). Each tracer keeps its color, yet the mixture of colors in a neighborhood changes. We show how this rearrangement transfers energy between mean cloud motion and relative motion within clouds. For Gaussian clouds the backward excess in mean squared pair separation equals \emph{twice} the forward excess in mean squared displacement of the cloud centers. We then ask which velocity correlations the dispersion asymmetry reveals and which it leaves unresolved.
+
+\begin{figure}[t]
+\centering
+\input{pairs}
+\caption{One neighborhood in TURB-Lagr~\cite{TURB,Pantea}. Select neighbors at departure (top) or arrival (bottom). Color gives the vertical displacement per unit time $w_y$. The slopes of the black chords give the Gaussian means marked by triangles. Here $l=128\eta$ with $\eta$ the Kolmogorov length (Movie~S1).}
+\label{fig:pairs}
+\end{figure}
+
+\secword{0. Setup and notation}Consider nondiffusive tracers in a stationary, homogeneous, incompressible flow. Stationarity lets us use one interval $[0,T]$ without reversing the flow. Choose neighbors at departure (forward, $+$) or at arrival (backward, $-$) and measure their separation at the opposite end.
+
+Write $\fvr_s=\vX_s^2-\vX_s^1$ for the pair separation. At the selected end $\tau=0$ or $T$, sample the first position uniformly and the separation with density $G_l(\fvr)=(\pi l^2)^{-3/2}\exp(-|\fvr|^2/l^2)$. For initial sites $\fvx,\fvx+\fvr$ at fixed $\fvr$ and observation times, $\av{\cdot}$ averages uniformly over $\fvx$ and then over flows. The unnormalized integral $\Ical[\cdot]=\int_{\R^3}d^3r\,\av{\cdot}$ includes all initial separations. Incompressibility preserves uniform sampling, so weighting either end gives a probability law,
+\begin{equation}
+ dQ_+=G_l(\fvr_0)\,d\Ical,\qquad dQ_-=G_l(\fvr_T)\,d\Ical .
+ \label{eq:laws}
+\end{equation}
+At fixed $l,T$ the corresponding expectations $\E_\pm$ average over flows, the uniform first position and the Gaussian separation at the selected end. At the other end the mean squared separations are $R_+^2=\E_+[|\fvr_T|^2]$ and $R_-^2=\E_-[|\fvr_0|^2]$. Normalize the backward excess by the short-time cubic law,
+\begin{equation}
+ R^2=R_-^2-R_+^2,\qquad \Phi=\frac{R^2}{4T^3}.
+ \label{eq:R}
+\end{equation}
+For $l$ in the isotropic inertial range we expect $\Phi\simeq\etd$ for $T\ll\tau_l$, where $\tau_l=(l^2/\etd)^{1/3}$ is the turnover time.
+
+\secword{1. What the particles carry}To separate the motion of a cloud from motion within it, mark each particle with its average velocity along the path,
+\begin{equation}
+ \fvw=\frac{\vX_T-\vX_0}{T}
+      =\frac{1}{T}\int_0^T\fvu_s(\vX_s)\,ds .
+ \label{eq:mark}
+\end{equation}
+Although the fluid velocity $\fvu_s$ changes, the mark stays fixed for the chosen interval. For unique paths it defines a passively transported field $\fvc_s(\vX_s)=\fvw$.
+
+At the selected end $\tau=0$ or $T$, center a Gaussian cloud of density $H_l=G_{l/\sqrt2}$ at $\bm Y$. Freeze each particle's weight at that end. The mean mark $\overline{\fvc}_\tau(\bm Y)=(H_l*\fvc_\tau)(\bm Y)$ is then the displacement of the center of mass divided by $T$, read forward in both rows of Fig.~\ref{fig:pairs}.
+
+Averaging half the squared mean over centers and flows gives the resolved energy $E_l(\fvc_\tau)=\av{|\overline{\fvc}_\tau|^2}/2$. The unresolved part $U_\tau$ is half the mean variance within clouds. Their sum $E_*=\av{|\fvw|^2}/2$ is conserved because incompressibility preserves uniform sampling of the marks.
+
+A pair of tracers gives direct access to this variance. Draw them independently from the cloud at fixed center and flow. Their mean squared mark difference is twice the variance. Since their separation has density $H_l*H_l=G_l$, averaging over centers and flows gives $\E_\pm[|\fvw^2-\fvw^1|^2]=4U_\tau$. Now introduce $\Delta\fvr=\fvr_T-\fvr_0=T(\fvw^2-\fvw^1)$. At fixed $\fvr_\tau$ the two particles have equal mean displacements by homogeneity, so the cross term in $\E_\pm[|\fvr_\tau\pm\Delta\fvr|^2]$ vanishes. Since $\E_\pm[|\fvr_\tau|^2]=3l^2/2$,
+\begin{equation}
+ R_\pm^2-\tfrac32 l^2=\E_\pm[|\Delta\fvr|^2]=4T^2U_\tau .
+ \label{eq:spread}
+\end{equation}
+Subtracting the two equations cancels the common width. Conservation of $E_*$ then gives
+\begin{equation}
+ \boxed{\displaystyle\Phi(T,l)=\frac{U_T-U_0}{T}
+ =\frac{E_l(\fvc_0)-E_l(\fvc_T)}{T}.}
+ \label{eq:transfer}
+\end{equation}
+Thus $\Phi$ measures the mean flux of mark energy out of the resolved scales~\cite{SM}. A cloud center's mean squared displacement is $2T^2 E_l(\fvc_\tau)$, so its forward excess is $R^2/2$. Both statements concern averages over centers and flows. Within one interval the energy of the mean motion can rise before it falls (Movie~S2).
+
+Could we tell from the paths which end was selected? Eq.~(\ref{eq:laws}) gives the log likelihood ratio
+\begin{equation}
+ \log\frac{dQ_+}{dQ_-}=\frac{|\fvr_T|^2-|\fvr_0|^2}{l^2}.
+ \label{eq:odds}
+\end{equation}
+With equal prior odds we favor the closer end. The expected log likelihood ratio favoring the true selection is the relative entropy $K_\pm=\DK(Q_\pm\Vert Q_\mp)$ in nats. By Eq.~(\ref{eq:spread}),
+\begin{equation}
+ U_0=\frac{l^2K_+}{4T^2},\quad U_T=\frac{l^2K_-}{4T^2},\quad
+ \Phi=\frac{l^2(K_--K_+)}{4T^3}.
+ \label{eq:split}
+\end{equation}
+
+The variance also limits prediction. Suppose we know the flow but locate a tracer at $\tau$ with independent error of density $H_l$. Its possible positions form our cloud. The best estimate of its mark is the cloud mean. The minimum mean squared error is $2U_\tau$~\cite{SM}. The difference of the two errors, arrival minus departure, is $2T\Phi$.
+
+What relative motion produces this transfer? Do pairs move rapidly as they approach, or earlier or later?
+
+\secword{2. The three-time balance}A pair gains weight on approach and loses it on separation. With $\fvv_s=\dot{\fvr}_s$ and $r_s=|\fvr_s|$, its weighted approach rate is
+\[
+ g_u=\frac{dG_l(\fvr_u)}{du}=\nabla G_l(\fvr_u)\cdot\fvv_u=\frac{2r_u G_l(\fvr_u)}{l^2}(-\dot r_u).
+\]
+Write $G_s=G_l(\fvr_s)$. Equations~(\ref{eq:laws}) and (\ref{eq:spread}) give $R^2=\Ical[(G_T-G_0)|\Delta\fvr|^2]$.
+Substitute $G_T-G_0=\int_0^T g_u\,du$ and $\Delta\fvr=\int_0^T\fvv_s\,ds$. One time records approach and two enter through the squared displacement. Stationarity leaves just two lags in the correlation
+\begin{equation}
+ \Pcal_l(s-u,t-u)=\tfrac14 \Ical[g_u\,\fvv_s\cdot\fvv_t].
+	\label{eq:kernel}
+\end{equation}
+At $s=t$ the relative speed squared weights approach positively and separation negatively. At distinct times the dot product also probes the turning of the relative velocity. We obtain the \emph{three-time representation of the energy balance},
+\begin{equation}
+ \boxed{\displaystyle
+ \Phi(T,l)=\frac1{T^3}\int_{[0,T]^3}\!
+ \Pcal_l(s-u,t-u)\,ds\,dt\,du .}
+ \label{eq:cube}
+\end{equation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{reversal.pdf}
+\caption{Loss of predictability shared by past and future. (a) The correlation $\Pcal_{l,\delta}$ measured over intervals of duration $\delta$ splits into (b) the part unchanged by reversing the motion and (c) the part that changes sign. Only (c) contributes to the dispersion asymmetry. The axes give lags from the approach measurement. (d) The diagonal of (a), with the future sign reversed, gives the growth rates of $\mathcal E_\pm$ for bin-averaged velocities. The circle and square mark lags $-4\delta$ and $+4\delta$. Symbols use positions and lines use velocities of other tracers. Here $l=32\eta$, $\delta=0.036$. Units are velocity squared per time.}
+\label{fig:reversal}
+\end{figure*}
+
+\emph{Can we undo this three-time averaging?} Fix the span $h=\max(s,t,u)-\min(s,t,u)$. Let $\Acal(h,l)$ be the mean of $\Pcal_l$ taken uniformly over the middle time and equally over the three placements of $g_u$. The middle time ranges over $h$ and the triple can slide through $T-h$. Counting all six orderings gives
+\begin{align}
+ R^2(T,l)&=24\int_0^T h(T-h)\Acal(h,l)\,dh,\label{eq:triangle}\\
+ \Acal(T,l)&=\frac{\partial_T^2 R^2(T,l)}{24T} .\label{eq:inverse}
+\end{align}
+Extending the interval gives each triple of span $h<T$ more room to slide. Its contribution grows linearly with $T$, so two derivatives remove it. Only $h=T$ remains. Thus the curvature recovers a three-time average from endpoints alone. Three nearby durations give a weighted average over a narrow band of spans~\cite{SM}.
+
+Even a perfect measurement of $R^2(T,l)$ leaves the ordering within a span unresolved. As $h$ tends to zero, all orderings coincide. What does their common limit measure?
+
+\secword{3. From energy flux to prediction}When the times coincide we recover the mean kinetic-energy flux for the spatial filter $H_l$~\cite{Duchon,Eyink},
+\begin{equation}
+ \Pcal_l(0,0)=\Pi_l=\tfrac14\int d^3r\,\nabla G_l\cdot
+ \av{\delta_{\fvr}\fvu\,|\delta_{\fvr}\fvu|^2}.
+ \label{eq:flux}
+\end{equation}
+Here $\delta_{\fvr}\fvu$ is a simultaneous velocity increment. The $4/3$ form of Kolmogorov's law~\cite{K41,Local45} gives $\Pi_l\simeq\etd$ in the isotropic inertial range. At fixed $l$, continuity gives $\Acal(0,l)=\lim_{T\downarrow0}\Phi(T,l)=\Pi_l$. At finite $T$ changing the duration changes the marks themselves.
+
+Let us return to the imprecisely located tracer and estimate its \emph{instantaneous} velocity a time $t$ into the future $(+)$ or past $(-)$. Let $\mathcal E_\pm$ be half the minimum mean squared error. With $C(s-u,t-u)=\Ical[G_u\,\fvv_s\cdot\fvv_t]$, two independent draws from the cloud give
+\begin{equation}
+ \mathcal E_\pm(t)=\tfrac14 C(\pm t,\pm t).
+ \label{eq:error}
+\end{equation}
+Shifting the selection time $u$ changes only $G_u$ in the integral, so $4\Pcal_l=-(\partial_1+\partial_2)C$. Along the diagonal this gives $\dot{\mathcal E}_\pm(t)=\mp\Pcal_l(\pm t,\pm t)$ and therefore
+\begin{equation}
+ \boxed{\displaystyle \Pi_l=\dot{\mathcal E}_-(0^+)=-\dot{\mathcal E}_+(0^+).}
+ \label{eq:slopes}
+\end{equation}
+Positive flux initially makes the past harder to reconstruct and the future easier to predict. The gap $\mathcal E_-(t)-\mathcal E_+(t)$ opens at rate $2\Pi_l$, twice that for the path averages~\cite{SM}.
+
+\emph{4. What does pair dispersion leave unresolved?}---The curvature of the dispersion asymmetry gives one average per span. Tracer tracks resolve the individual correlations entering that average (Movie~S3). How rapidly do we lose precision in \emph{both} time directions? Does it matter when we measure approach?
+
+Positions alone suffice. Measure the change in Gaussian weight over one short interval and the change in the separation vector over each of two others. Dividing each change by its duration gives the bin average of the corresponding factor in Eq.~(\ref{eq:kernel}). This takes at most six positions per tracer. We checked this reconstruction against velocity measurements on a disjoint set of tracers in the same TURB-Lagr flow~\cite{TURB} at $Re_\lambda\simeq310$. The two maps agree to $1.06\%$ in relative root-mean-square error over all 289 cells~\cite{SM}. This confirms that positions resolve the map in this record. What does the map reveal?
+
+\emph{Losing precision in both directions.} Equation~(\ref{eq:slopes}) predicts opposite initial slopes. By $t=4\delta$ both errors are growing. The measured rates are $3.89$ into the past and $2.23$ into the future [Fig.~\ref{fig:reversal}(d)]. Tracers compatible with one imprecise position measurement spread apart into both the past and the future. As their velocities decorrelate, both reconstruction and prediction become harder.
+
+Why does the dispersion asymmetry miss this common loss? Reverse the motion. The two velocities change sign together, leaving their dot product intact, while approach turns into separation. The part unchanged by reversal must therefore take opposite values at opposite lags. On the positive diagonal it equals minus the mean of the two growth rates, $-3.06$ in our example~\cite{SM}. The opposite lobes in Fig.~\ref{fig:reversal}(b) cancel in the dispersion asymmetry at every duration. Yet they account for about $85\%$ of the squared norm of the map on our grid. This fraction depends on the observation window.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{timing.pdf}
+\caption{Does the timing of approach matter? (a) Measure $g$ first or last and average (outer), or between velocities (middle). Compare the reversal-odd part at (b) equal span or (c) equal velocity lag. Dotted lines mark one nominal turnover time. Curves use velocities, symbols use positions. Shading shows tracer sampling uncertainty~\cite{SM}.}
+\label{fig:timing}
+\end{figure*}
+
+\emph{When do the particles approach?} Consider the part that changes sign under reversal [Fig.~\ref{fig:reversal}(c)]. Take three equally spaced readings [Fig.~\ref{fig:timing}(a)]. Does it matter which of the three measures approach?
+
+At a span of $0.94\tau_l$, measuring approach first or last and averaging the two correlations gives $0.88$. Moving the approach reading to the middle reduces it to $0.50$ [Fig.~\ref{fig:timing}(b)]. Is this simply because the time between velocities doubles? Fix their lag $a$ instead. The outer measurement now spans $2a$ and the middle one spans $a$. The contrast persists for lags around a turnover time. At $a=1.25\tau_l$ the correlations are $0.60$ and $0.32$, respectively [Fig.~\ref{fig:timing}(c)]. Neither span nor velocity lag alone describes the correlation. How much of the difference comes from changes in relative speed and how much from turning? The dot product in Eq.~(\ref{eq:kernel}) combines both effects. The curves alone cannot separate them~\cite{SM}.
+
+\secword{Outlook}For nearly three decades I have sought a Lagrangian phenomenology of developed turbulence. How few degrees of freedom suffice to describe Kolmogorov's energy cascade? With Pumir and Shraiman I modeled the coarse velocity gradient on a four-particle tetrad~\cite{CPS}. More recently I approximated a cloud in a two-dimensional synthetic flow by an evolving ellipse~\cite{Ellipse}. Neural smoothed particle hydrodynamics~\cite{SPH} and Lagrangian large-eddy simulations~\cite{LES} follow many particles throughout the flow. Beyond the mean transfer, can these models reproduce the common loss of predictability and the timing dependence in Fig.~\ref{fig:timing}? \emph{How much of the velocity history needed for these predictions is recorded in the evolving shape of a cloud?} Answering these questions is on my active agenda.
+
+I am also exploring other marks, tracer distributions and particle numbers. One pair estimates the mark variance within a cloud. Two pairs drawn independently in that cloud reveal how this variance fluctuates across clouds~\cite{SM}. Once assigned, each mark component travels as a passive scalar. We can vary a dye source at fixed flow. Here the Navier--Stokes velocity determines both the mark and its transport. In the Kraichnan model, four-particle dynamics underlies anomalous scaling of the fourth moment of scalar increments~\cite{CFKL,GK}. Do the rare configurations that sustain large scalar differences also carry unusually large transfers of mark energy?
+
+\emph{Use of language models.} OpenAI Codex assisted with derivations, writing, code, numerical checks, figures and movies under the author's direction. The author takes sole responsibility for the paper.
+
+\emph{Data availability.} The trajectories are public~\cite{TURB}. Analysis code, notebooks and tables are available at \href{https://github.com/mchertkov/TracersTurb}{\texttt{github.com/mchertkov/TracersTurb}}.
+\input{references}
+\end{document}

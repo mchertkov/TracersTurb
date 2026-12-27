@@ -1,5 +1,21 @@
 # What does the time asymmetry of turbulent pair dispersion measure?
 
+## Paper and movies
+
+[Letter (4 pages)](paper/letter.pdf) · [Supplemental Material (17 pages)](paper/supplement.pdf) · [LaTeX sources and figures](arxiv/)
+
+We mark each tracer by its velocity averaged along its path. The difference between backward and forward pair dispersion measures the transfer of mark energy between mean cloud motion and motion within clouds. The movies show how to follow that transfer and what is lost when we average over the timing of three measurements.
+
+| Movie | Duration | What to watch |
+| --- | --- | --- |
+| [S1 · What the tracers carry](arxiv/anc/Movie-S1-marks.mp4) | 40 s | A tracer keeps its mark while its neighbors change. Compare the two selections in Fig. 1. |
+| [S2 · Where the energy goes](arxiv/anc/Movie-S2-filter.mp4) | 45 s | Follow the energy of the cloud means and the relative motion within clouds, then compare selection at the two ends of one pair record. |
+| [S3 · What dispersion misses](arxiv/anc/Movie-S3-correlations.mp4) | 66 s | Follow the marked cells of Fig. 2, then compare the three time orderings in Fig. 3 at equal span and at equal velocity lag. |
+
+The movies are silent MP4s. Section XVI of the Supplement gives a viewing guide. To download a movie, open its link and choose **Download raw file**.
+
+## Numerical study
+
 Two tracers are close now. How far apart were they a time $T$ ago, and how far apart will they be a time $T$ from now? These notebooks compare what we learn from the difference of the two mean squared separations with what we can recover by keeping the full position records.
 
 | Start here | What to check |
@@ -26,6 +42,8 @@ A time reversal flips three velocity factors and both time offsets. The part eve
 
 The relative root-mean-square differences between the two sets of tracers are 1.06% for the full map and 1.39% for the three-lag measurement. Comparing opposite halves of the record gives 14–16% for the map. These comparisons describe sampling within one flow.
 
+The following links lead to the original analysis figures and schematics. For the figures as they appear in the paper, see the [manuscript files](arxiv/).
+
 | Figure | Source |
 | --- | --- |
 | [Two preparations](figures/pairs.pdf) | [Editable drawing](schematics/pairs.tex) |
@@ -44,6 +62,27 @@ for name in pairs resolution span
 do
     pdflatex -halt-on-error -jobname="$name" -output-directory=../figures "\def\art{$name}\input{draw.tex}"
 done
+~~~
+
+## Rebuild the paper
+
+The [arxiv directory](arxiv/) contains the complete submission sources. Its [00README.json](arxiv/00README.json) puts the Letter first, followed by the Supplement. The three movies are in [anc/](arxiv/anc/). To build the two PDFs with REVTeX 4.2 and TikZ, run the following from the repository root.
+
+~~~sh
+cd arxiv
+for document in letter supplement
+do
+    for pass in 1 2 3
+    do
+        pdflatex -halt-on-error "$document.tex" || exit 1
+    done
+done
+~~~
+
+To package only the tracked submission files, run this command from the repository root in a Git checkout.
+
+~~~sh
+git archive --format=zip --output=arXiv-upload.zip HEAD:arxiv
 ~~~
 
 ## Data credit
